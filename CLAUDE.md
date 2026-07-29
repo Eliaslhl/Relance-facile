@@ -142,3 +142,24 @@ ces commandes sont le seul vrai levier de suivi disponible ici.
   (section `permissions.deny`).
 - Voir l'historique des sous-agents invoqués : `.claude/logs/agents.log`.
 - Décisions d'architecture stables : `.claude/context/decisions.md`.
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Principes d'implémentation
+
+Sélection courte inspirée de andrej-karpathy-skills (multica-ai), en complément de ce qui est déjà couvert plus haut (coût, contexte, refactoring hors périmètre) :
+
+- Avant une modification non triviale : expliciter les hypothèses prises, signaler s'il existe plusieurs interprétations possibles, et s'arrêter pour demander si quelque chose reste réellement ambigu plutôt que de deviner.
+- Écrire le minimum de code qui résout la demande : pas de fonctionnalité, configurabilité ou gestion d'erreur non demandée, pas d'abstraction pour un usage unique.
+- Transformer une demande floue en critère de réussite vérifiable (« corriger le bug » → « écrire un test qui le reproduit, puis le faire passer ») ; pour une tâche à plusieurs étapes, annoncer brièvement le plan avec un moyen de vérification par étape.
+- Ne supprimer que les imports/variables devenus inutilisés à cause de son propre changement — jamais du code mort préexistant sans qu'on l'ait demandé (le signaler suffit).
+
+Pour une correction triviale (typo, import inutilisé, renommage local, formatage) : appliquer directement le changement et lancer la vérification ciblée, sans passer par cette liste.

@@ -33,3 +33,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# graphify (graphe régénérable via `graphify update .`, ne pas committer)
+/graphify-out/
+*.graphify-bak
+
+# impeccable : hook machine-local (le manifeste partagé reste settings.json)
+.claude/settings.local.json
