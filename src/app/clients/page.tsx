@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Client } from "@/types/database";
+import NouveauClientBouton from "./nouveau-client-bouton";
 
 export default async function ClientsPage() {
   const supabase = await createClient();
@@ -13,10 +14,7 @@ export default async function ClientsPage() {
     <main className="mx-auto max-w-4xl px-6 py-12">
       <div className="mb-8 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Clients</h1>
-        {/* TODO: brancher un formulaire (modal ou page dédiée) pour créer un client */}
-        <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">
-          + Nouveau client
-        </button>
+        <NouveauClientBouton />
       </div>
       <table className="w-full text-left text-sm">
         <thead>
