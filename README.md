@@ -10,7 +10,7 @@ paiement. »
 - Next.js 16 (App Router) + TypeScript
 - Tailwind CSS v4
 - Supabase (base de données PostgreSQL + authentification)
-- Brevo (envoi d'emails transactionnels, 300/jour gratuits)
+- Resend (envoi d'emails transactionnels, 3000/mois gratuits)
 - GitHub Actions (déclenchement quotidien de la relance automatique)
 - Stripe (abonnement SaaS — à brancher une fois les premiers clients validés)
 
@@ -23,7 +23,7 @@ paiement. »
 2. Copier `.env.example` en `.env.local` et remplir les variables :
    - `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` /
      `SUPABASE_SERVICE_ROLE_KEY` : Project Settings > API sur supabase.com
-   - `BREVO_API_KEY` / `BREVO_SENDER_EMAIL` : compte gratuit sur brevo.com
+   - `RESEND_API_KEY` / `RESEND_SENDER_EMAIL` : compte gratuit sur resend.com
    - `CRON_SECRET` : n'importe quelle chaîne aléatoire longue (utilisée pour
      protéger la route de relance automatique)
 3. Créer un projet Supabase gratuit, puis exécuter le contenu de

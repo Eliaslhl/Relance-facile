@@ -40,7 +40,7 @@ nettement inférieurs à un outil complet.
 - La relance elle-même est invisible pour l'utilisateur : un cron
   quotidien (GitHub Actions → `GET /api/cron/relances`) scanne les
   factures en retard et envoie l'email correspondant à l'étape de
-  séquence via Brevo.
+  séquence via Resend.
 - Séquence de relance par défaut (configurable par utilisateur) : rappel
   courtois à J+3 après échéance, relance ferme à J+15, mise en demeure à
   J+30.
@@ -50,7 +50,7 @@ nettement inférieurs à un outil complet.
 
 - Auth et isolation des données par utilisateur via Supabase (RLS activé
   sur toutes les tables).
-- Emails transactionnels via Brevo (free tier 300/jour), tant que le
+- Emails transactionnels via Resend (free tier 3000/mois), tant que le
   volume reste sous ce seuil.
 - Hébergement Netlify (choix motivé par l'autorisation explicite d'usage
   commercial sur son free tier, contrairement à Vercel Hobby).
