@@ -1,0 +1,16 @@
+name: Relances quotidiennes
+
+on:
+  schedule:
+    # 7h00 heure de Paris (6h00 UTC en été) — à ajuster si besoin
+    - cron: "0 6 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  trigger-relances:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Appeler la route de relance automatique
+        run: |
+          curl -sS -f -X GET "${{ secrets.APP_URL }}/api/cron/relances" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
