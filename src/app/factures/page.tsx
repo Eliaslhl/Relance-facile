@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Facture } from "@/types/database";
 
@@ -25,10 +26,12 @@ export default async function FacturesPage() {
     <main className="mx-auto max-w-4xl px-6 py-12">
       <div className="mb-8 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Factures</h1>
-        {/* TODO: lier vers /factures/nouveau */}
-        <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">
+        <Link
+          href="/factures/nouveau"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+        >
           + Nouvelle facture
-        </button>
+        </Link>
       </div>
       <table className="w-full text-left text-sm">
         <thead>

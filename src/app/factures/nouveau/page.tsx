@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import type { Client } from "@/types/database";
+import NouvelleFactureForm from "./nouvelle-facture-form";
+
+export default async function NouvelleFacturePage() {
+  const supabase = await createClient();
+  const { data: clients } = await supabase
+    .from("clients")
+    .select("*")
+    .order("nom", { ascending: true })
+    .returns<Client[]>();
+
+  return (
+    <main className="mx-auto max-w-lg px-6 py-12">
+      <h1 className="mb-8 text-2xl font-semibold">Nouvelle facture</h1>
+      {(clients ?? []).length === 0 ? (
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
+          <p className="mb-4">
+            Vous devez d&apos;abord créer un client avant de pouvoir créer une
+            facture.
+          </p>
+          <Link
+            href="/clients"
+            className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+          >
+            Créer un client
+          </Link>
+        </div>
+      ) : (
+        <NouvelleFactureForm clients={clients ?? []} />
+      )}
+    </main>
+  );
+}
