@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { SequenceConfig } from "@/types/database";
+import SequencesForm from "./sequences-form";
 
 export default async function SequencesPage() {
   const supabase = await createClient();
@@ -22,42 +23,11 @@ export default async function SequencesPage() {
         Définissez à quel moment chaque type de relance est envoyé après
         l&apos;échéance d&apos;une facture impayée.
       </p>
-      {/* TODO: transformer en formulaire contrôlé + action serveur de sauvegarde */}
-      <div className="flex flex-col gap-6">
-        <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">
-            Rappel courtois (jours après échéance)
-          </span>
-          <input
-            type="number"
-            defaultValue={config.jours_rappel}
-            className="w-32 rounded-lg border border-slate-300 px-3 py-2"
-          />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">
-            Relance ferme (jours après échéance)
-          </span>
-          <input
-            type="number"
-            defaultValue={config.jours_relance_ferme}
-            className="w-32 rounded-lg border border-slate-300 px-3 py-2"
-          />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">
-            Mise en demeure (jours après échéance)
-          </span>
-          <input
-            type="number"
-            defaultValue={config.jours_mise_en_demeure}
-            className="w-32 rounded-lg border border-slate-300 px-3 py-2"
-          />
-        </label>
-        <button className="w-fit rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">
-          Enregistrer
-        </button>
-      </div>
+      <SequencesForm
+        joursRappel={config.jours_rappel}
+        joursRelanceFerme={config.jours_relance_ferme}
+        joursMiseEnDemeure={config.jours_mise_en_demeure}
+      />
     </main>
   );
 }
