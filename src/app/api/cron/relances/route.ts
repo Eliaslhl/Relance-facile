@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
 
   const { data: factures, error } = await supabase
     .from("factures")
-    .select("*, clients(*), sequences_config:user_id(*)")
+    .select("*, clients(*)")
     .neq("statut", "payee")
     .lt("date_echeance", aujourdhui.toISOString());
 
@@ -36,10 +36,16 @@ export async function GET(request: NextRequest) {
 
   const resultats: Array<{ facture_id: string; type: TypeRelance | null }> = [];
 
-  for (const facture of (factures ?? []) as Array<
-    Facture & { clients: Client; sequences_config: SequenceConfig[] }
-  >) {
-    const config = facture.sequences_config?.[0];
+  for (const facture of (factures ?? []) as Array<Facture & { clients: Client }>) {
+    // Pas de relation directe factures -> sequences_config en base (les deux
+    // référencent auth.users indépendamment) : requête séparée par facture,
+    // comme pour `dejaEnvoyee` et `profil` plus bas.
+    const { data: config } = (await supabase
+      .from("sequences_config")
+      .select("*")
+      .eq("user_id", facture.user_id)
+      .maybeSingle()) as { data: SequenceConfig | null };
+
     if (!config || !config.actif) continue;
 
     const joursDeRetard = Math.floor(
@@ -68,13 +74,19 @@ export async function GET(request: NextRequest) {
 
     if (dejaEnvoyee) continue;
 
+    const { data: profil } = await supabase
+      .from("user_profiles")
+      .select("nom_entreprise")
+      .eq("id", facture.user_id)
+      .maybeSingle();
+
     const { sujet, html } = genererContenuRelance({
       type: typeAEnvoyer,
       clientNom: facture.clients.nom,
       montant: facture.montant,
       numeroFacture: facture.id.slice(0, 8),
       dateEcheance: facture.date_echeance,
-      nomEntreprise: "RelanceFacile", // TODO: remplacer par le nom d'entreprise réel de l'utilisateur
+      nomEntreprise: profil?.nom_entreprise || "RelanceFacile",
     });
 
     try {
