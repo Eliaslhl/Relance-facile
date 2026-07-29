@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
-import { envoyerEmail } from "@/lib/brevo";
+import { envoyerEmail } from "@/lib/resend";
 import { genererContenuRelance } from "@/lib/relances/templates";
 import type { Facture, Client, SequenceConfig, TypeRelance } from "@/types/database";
 

@@ -12,8 +12,10 @@ chargé automatiquement à chaque session).
 - **Base de données/auth** : Supabase (PostgreSQL + Auth), RLS activé sur
   toutes les tables pour isoler les données par utilisateur (voir
   `supabase/schema.sql`).
-- **Email transactionnel** : Brevo (free tier 300 emails/jour) plutôt
-  qu'un service payant, tant que le volume reste sous ce seuil.
+- **Email transactionnel** : Resend (free tier 3000 emails/mois) plutôt
+  qu'un service payant, tant que le volume reste sous ce seuil. Brevo avait
+  été retenu initialement mais s'est révélé inutilisable pour cet
+  utilisateur (raison externe, hors de notre contrôle), d'où la bascule.
 - **Déclenchement des relances** : GitHub Actions (cron gratuit quotidien)
   appelle `GET /api/cron/relances`, protégée par le secret `CRON_SECRET`
   transmis en en-tête `Authorization: Bearer`.

@@ -4,7 +4,7 @@ Relance automatique des factures impayées pour indépendants et TPE françaises
 
 ## Stack et commandes
 
-Next.js 16 (App Router) + TypeScript, Tailwind v4, Supabase (DB + auth), Brevo
+Next.js 16 (App Router) + TypeScript, Tailwind v4, Supabase (DB + auth), Resend
 (email transactionnel), GitHub Actions (cron quotidien), Stripe (à venir pour
 l'abonnement). Détail des commandes : voir `.claude/context/commandes.md`
 (ne le lire que si une tâche implique de build/tester/déployer).
