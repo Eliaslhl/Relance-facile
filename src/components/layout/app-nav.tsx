@@ -4,13 +4,20 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { siteConfig } from "@/config/site";
+import {
+  ClockIcon,
+  UsersIcon,
+  DocumentTextIcon,
+  AdjustmentsIcon,
+  UserCircleIcon,
+} from "@/components/icons";
 
 const navLinks = [
-  { href: "/dashboard", label: "Tableau de bord" },
-  { href: "/clients", label: "Clients" },
-  { href: "/factures", label: "Factures" },
-  { href: "/parametres/sequences", label: "Séquences" },
-  { href: "/compte", label: "Mon compte" },
+  { href: "/dashboard", label: "Tableau de bord", icon: ClockIcon },
+  { href: "/clients", label: "Clients", icon: UsersIcon },
+  { href: "/factures", label: "Factures", icon: DocumentTextIcon },
+  { href: "/parametres/sequences", label: "Séquences", icon: AdjustmentsIcon },
+  { href: "/compte", label: "Mon compte", icon: UserCircleIcon },
 ];
 
 export default function AppNav() {
@@ -39,16 +46,18 @@ export default function AppNav() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {navLinks.map((link) => {
             const isActive = pathname.startsWith(link.href);
+            const Icon = link.icon;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium transition-colors duration-150 ${
+                className={`relative flex items-center gap-1.5 pb-1 text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? "text-emerald-700"
+                    ? "text-emerald-700 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-emerald-600"
                     : "text-slate-600 hover:text-emerald-600"
                 }`}
               >
+                <Icon className="h-4 w-4" />
                 {link.label}
               </Link>
             );

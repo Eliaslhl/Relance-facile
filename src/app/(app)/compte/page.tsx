@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { UserProfile } from "@/types/database";
 import CompteActions from "./compte-actions";
 import SupprimerCompteBouton from "./supprimer-compte-bouton";
+import { UserCircleIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -25,7 +26,12 @@ export default async function ComptePage({
 
   return (
     <main className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="mb-8 text-2xl font-semibold">Mon compte</h1>
+      <div className="mb-8 flex items-center gap-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+          <UserCircleIcon className="h-5 w-5" />
+        </div>
+        <h1 className="text-2xl font-semibold">Mon compte</h1>
+      </div>
 
       {checkout === "success" && (
         <p className="mb-6 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
@@ -38,7 +44,7 @@ export default async function ComptePage({
         </p>
       )}
 
-      <div className="animate-fade-in-up rounded-xl border border-slate-200 p-6">
+      <div className="animate-fade-in-up rounded-xl border border-slate-200 p-6 shadow-md">
         <p className="text-sm text-slate-500">Plan actuel</p>
         <p className="mt-1 text-lg font-medium">
           {plan === "starter" ? "Starter — 15 €/mois" : "Essai gratuit — 14 jours"}
