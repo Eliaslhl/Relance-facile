@@ -46,14 +46,14 @@ export default function SupprimerCompteBouton() {
           <button
             onClick={() => setConfirming(false)}
             disabled={loading}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors duration-150 hover:bg-slate-100 disabled:opacity-50"
           >
             Annuler
           </button>
           <button
             onClick={handleConfirm}
             disabled={loading}
-            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-red-700 disabled:opacity-50"
           >
             {loading ? "Suppression..." : "Confirmer la suppression"}
           </button>
@@ -67,7 +67,7 @@ export default function SupprimerCompteBouton() {
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       <button
         onClick={() => setConfirming(true)}
-        className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+        className="mt-4 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-red-700"
       >
         Supprimer mon compte
       </button>

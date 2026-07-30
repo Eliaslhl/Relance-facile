@@ -19,7 +19,7 @@ export default function ContactPage() {
       <p className="text-sm text-slate-600 mb-4">
         <a
           href={`mailto:${legalConfig.contactEmail}`}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
           {legalConfig.contactEmail}
         </a>
