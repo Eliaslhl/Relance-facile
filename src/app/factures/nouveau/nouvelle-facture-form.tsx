@@ -83,7 +83,7 @@ export default function NouvelleFactureForm({
           required
           value={clientId}
           onChange={(e) => setClientId(e.target.value)}
-          className="rounded-lg border border-slate-300 px-4 py-2"
+          className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         >
           {clients.map((client) => (
             <option key={client.id} value={client.id}>
@@ -102,7 +102,7 @@ export default function NouvelleFactureForm({
           required
           value={montant}
           onChange={(e) => setMontant(e.target.value)}
-          className="rounded-lg border border-slate-300 px-4 py-2"
+          className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm text-slate-600">
@@ -112,7 +112,7 @@ export default function NouvelleFactureForm({
           required
           value={dateEmission}
           onChange={(e) => setDateEmission(e.target.value)}
-          className="rounded-lg border border-slate-300 px-4 py-2"
+          className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       <label className="flex flex-col gap-1 text-sm text-slate-600">
@@ -122,7 +122,7 @@ export default function NouvelleFactureForm({
           required
           value={dateEcheance}
           onChange={(e) => setDateEcheance(e.target.value)}
-          className="rounded-lg border border-slate-300 px-4 py-2"
+          className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -138,7 +138,7 @@ export default function NouvelleFactureForm({
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
           {loading ? "..." : "Créer"}
         </button>

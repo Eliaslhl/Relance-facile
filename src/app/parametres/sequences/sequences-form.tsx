@@ -97,7 +97,7 @@ export default function SequencesForm({
           type="number"
           value={rappel}
           onChange={(e) => setRappel(e.target.value)}
-          className="w-32 rounded-lg border border-slate-300 px-3 py-2"
+          className="w-32 rounded-lg border border-slate-300 px-3 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       <label className="flex flex-col gap-1">
@@ -108,7 +108,7 @@ export default function SequencesForm({
           type="number"
           value={ferme}
           onChange={(e) => setFerme(e.target.value)}
-          className="w-32 rounded-lg border border-slate-300 px-3 py-2"
+          className="w-32 rounded-lg border border-slate-300 px-3 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       <label className="flex flex-col gap-1">
@@ -119,7 +119,7 @@ export default function SequencesForm({
           type="number"
           value={miseEnDemeure}
           onChange={(e) => setMiseEnDemeure(e.target.value)}
-          className="w-32 rounded-lg border border-slate-300 px-3 py-2"
+          className="w-32 rounded-lg border border-slate-300 px-3 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
         />
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}
@@ -129,7 +129,7 @@ export default function SequencesForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-fit rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+        className="w-fit rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
       >
         {loading ? "..." : "Enregistrer"}
       </button>

@@ -22,7 +22,7 @@ export default async function FacturesPage() {
         <h1 className="text-2xl font-semibold">Factures</h1>
         <Link
           href="/factures/nouveau"
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         >
           + Nouvelle facture
         </Link>
@@ -40,7 +40,7 @@ export default async function FacturesPage() {
           {(factures ?? []).map((facture) => (
             <tr
               key={facture.id}
-              className="border-b border-slate-100 hover:bg-slate-50"
+              className="border-b border-slate-100 transition-colors duration-150 hover:bg-emerald-50/60"
             >
               <td>
                 <Link href={`/factures/${facture.id}`} className="block py-2">

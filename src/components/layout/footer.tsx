@@ -20,7 +20,10 @@ export default function Footer() {
           <ul className="flex flex-wrap gap-4">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-slate-700">
+                <Link
+                  href={link.href}
+                  className="transition-colors duration-150 hover:text-emerald-700"
+                >
                   {link.label}
                 </Link>
               </li>

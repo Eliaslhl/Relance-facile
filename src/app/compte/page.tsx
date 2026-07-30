@@ -38,7 +38,7 @@ export default async function ComptePage({
         </p>
       )}
 
-      <div className="rounded-xl border border-slate-200 p-6">
+      <div className="animate-fade-in-up rounded-xl border border-slate-200 p-6">
         <p className="text-sm text-slate-500">Plan actuel</p>
         <p className="mt-1 text-lg font-medium">
           {plan === "starter" ? "Starter — 15 €/mois" : "Essai gratuit — 14 jours"}
@@ -49,7 +49,7 @@ export default async function ComptePage({
       <a
         href="/api/compte/export"
         download
-        className="mt-6 inline-block rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+        className="mt-6 inline-block rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors duration-150 hover:border-emerald-300 hover:bg-emerald-50"
       >
         Télécharger mes données
       </a>

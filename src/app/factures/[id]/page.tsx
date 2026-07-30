@@ -50,10 +50,13 @@ export default async function FactureDetailPage({
     .returns<Relance[]>();
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
+    <main className="mx-auto max-w-4xl px-6 py-12 animate-fade-in-up">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <Link href="/factures" className="text-sm text-slate-500 hover:underline">
+          <Link
+            href="/factures"
+            className="text-sm text-slate-500 transition-colors duration-150 hover:text-emerald-700 hover:underline"
+          >
             ← Retour aux factures
           </Link>
           <h1 className="mt-2 text-2xl font-semibold">

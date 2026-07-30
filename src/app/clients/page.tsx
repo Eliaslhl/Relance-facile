@@ -31,7 +31,10 @@ export default async function ClientsPage() {
         </thead>
         <tbody>
           {(clients ?? []).map((client) => (
-            <tr key={client.id} className="border-b border-slate-100">
+            <tr
+              key={client.id}
+              className="border-b border-slate-100 transition-colors duration-150 hover:bg-emerald-50/60"
+            >
               <td className="py-2">{client.nom}</td>
               <td className="py-2">{client.entreprise ?? "—"}</td>
               <td className="py-2">{client.email}</td>

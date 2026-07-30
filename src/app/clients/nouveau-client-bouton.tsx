@@ -80,17 +80,17 @@ export default function NouveauClientBouton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white"
+        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
       >
         + Nouveau client
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
+        <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="nouveau-client-titre"
-            className="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl"
+            className="animate-scale-in w-full max-w-sm rounded-lg bg-white p-6 shadow-xl"
           >
             <h2 id="nouveau-client-titre" className="mb-4 text-lg font-semibold">
               Nouveau client
@@ -107,7 +107,7 @@ export default function NouveauClientBouton() {
                 required
                 value={nom}
                 onChange={(e) => setNom(e.target.value)}
-                className="rounded-lg border border-slate-300 px-4 py-2"
+                className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
               />
               <label htmlFor="client-email" className="sr-only">
                 Email
@@ -119,7 +119,7 @@ export default function NouveauClientBouton() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded-lg border border-slate-300 px-4 py-2"
+                className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
               />
               <label htmlFor="client-entreprise" className="sr-only">
                 Entreprise (optionnel)
@@ -130,7 +130,7 @@ export default function NouveauClientBouton() {
                 placeholder="Entreprise (optionnel)"
                 value={entreprise}
                 onChange={(e) => setEntreprise(e.target.value)}
-                className="rounded-lg border border-slate-300 px-4 py-2"
+                className="rounded-lg border border-slate-300 px-4 py-2 transition-colors duration-150 focus:border-emerald-500 focus:outline-2 focus:outline-offset-1 focus:outline-emerald-500"
               />
               {error && <p className="text-sm text-red-600">{error}</p>}
               <div className="mt-2 flex justify-end gap-3">
@@ -145,7 +145,7 @@ export default function NouveauClientBouton() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50"
+                  className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                 >
                   {loading ? "..." : "Créer"}
                 </button>
