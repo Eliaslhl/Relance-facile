@@ -10,6 +10,7 @@ export async function envoyerEmail({
   // destinataireNom n'est pas utilisé par le SDK Resend (le nom du destinataire
   // n'est pas requis dans `to`), mais reste dans la signature pour ne pas
   // casser les appelants (ex. src/app/api/cron/relances/route.ts).
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   destinataireNom,
   sujet,
   contenuHtml,

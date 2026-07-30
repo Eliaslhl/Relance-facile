@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { envoyerEmail } from "@/lib/resend";
 import { genererContenuRelance } from "@/lib/relances/templates";
+import { calculerJoursDeRetard, determinerTypeRelance } from "@/lib/relances/sequence";
 import type { Facture, Client, SequenceConfig, TypeRelance } from "@/types/database";
 
 /**
@@ -48,19 +49,8 @@ export async function GET(request: NextRequest) {
 
     if (!config || !config.actif) continue;
 
-    const joursDeRetard = Math.floor(
-      (aujourdhui.getTime() - new Date(facture.date_echeance).getTime()) /
-        (1000 * 60 * 60 * 24)
-    );
-
-    let typeAEnvoyer: TypeRelance | null = null;
-    if (joursDeRetard >= config.jours_mise_en_demeure) {
-      typeAEnvoyer = "mise_en_demeure";
-    } else if (joursDeRetard >= config.jours_relance_ferme) {
-      typeAEnvoyer = "ferme";
-    } else if (joursDeRetard >= config.jours_rappel) {
-      typeAEnvoyer = "rappel";
-    }
+    const joursDeRetard = calculerJoursDeRetard(aujourdhui, facture.date_echeance);
+    const typeAEnvoyer = determinerTypeRelance(joursDeRetard, config);
 
     if (!typeAEnvoyer) continue;
 

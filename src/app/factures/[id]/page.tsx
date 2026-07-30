@@ -70,13 +70,13 @@ export default async function FactureDetailPage({
           <dd className="mt-1 font-medium">{facture.montant.toFixed(2)} €</dd>
         </div>
         <div>
-          <dt className="text-slate-500">Date d'émission</dt>
+          <dt className="text-slate-500">Date d&apos;émission</dt>
           <dd className="mt-1 font-medium">
             {new Date(facture.date_emission).toLocaleDateString("fr-FR")}
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500">Date d'échéance</dt>
+          <dt className="text-slate-500">Date d&apos;échéance</dt>
           <dd className="mt-1 font-medium">
             {new Date(facture.date_echeance).toLocaleDateString("fr-FR")}
           </dd>
@@ -98,7 +98,7 @@ export default async function FactureDetailPage({
         <thead>
           <tr className="border-b border-slate-200 text-slate-500">
             <th className="py-2">Type</th>
-            <th className="py-2">Date d'envoi</th>
+            <th className="py-2">Date d&apos;envoi</th>
             <th className="py-2">Statut</th>
           </tr>
         </thead>
