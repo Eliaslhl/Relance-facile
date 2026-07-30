@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import type { Client } from "@/types/database";
 import NouveauClientBouton from "./nouveau-client-bouton";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function ClientsPage() {
   const supabase = await createClient();

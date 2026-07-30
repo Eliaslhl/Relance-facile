@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Facture } from "@/types/database";
 import { STATUT_LABELS, STATUT_STYLES } from "./statut";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function FacturesPage() {
   const supabase = await createClient();

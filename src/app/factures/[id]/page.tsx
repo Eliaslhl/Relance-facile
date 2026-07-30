@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Facture, Relance } from "@/types/database";
 import { STATUT_LABELS, STATUT_STYLES } from "../statut";
 import MarquerPayeeBouton from "./marquer-payee-bouton";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const TYPE_RELANCE_LABELS: Record<Relance["type"], string> = {
   rappel: "Rappel",
