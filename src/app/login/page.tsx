@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -75,6 +76,22 @@ function LoginForm() {
           {loading ? "..." : isSignup ? "Créer mon compte" : "Se connecter"}
         </button>
       </form>
+      {isSignup && (
+        <p className="text-xs text-slate-500">
+          En créant un compte, vous acceptez nos{" "}
+          <Link href="/cgu" className="underline hover:text-slate-700">
+            CGU
+          </Link>{" "}
+          et notre{" "}
+          <Link
+            href="/confidentialite"
+            className="underline hover:text-slate-700"
+          >
+            politique de confidentialité
+          </Link>
+          .
+        </p>
+      )}
     </main>
   );
 }
