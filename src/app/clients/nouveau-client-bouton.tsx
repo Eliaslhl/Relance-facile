@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -12,6 +12,7 @@ export default function NouveauClientBouton() {
   const [entreprise, setEntreprise] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const nomInputRef = useRef<HTMLInputElement>(null);
 
   function fermerEtReinitialiser() {
     setOpen(false);
@@ -20,6 +21,25 @@ export default function NouveauClientBouton() {
     setEntreprise("");
     setError(null);
   }
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        fermerEtReinitialiser();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      nomInputRef.current?.focus();
+    }
+  }, [open]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -66,10 +86,22 @@ export default function NouveauClientBouton() {
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
-          <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl">
-            <h2 className="mb-4 text-lg font-semibold">Nouveau client</h2>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="nouveau-client-titre"
+            className="w-full max-w-sm rounded-lg bg-white p-6 shadow-xl"
+          >
+            <h2 id="nouveau-client-titre" className="mb-4 text-lg font-semibold">
+              Nouveau client
+            </h2>
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <label htmlFor="client-nom" className="sr-only">
+                Nom
+              </label>
               <input
+                id="client-nom"
+                ref={nomInputRef}
                 type="text"
                 placeholder="Nom"
                 required
@@ -77,7 +109,11 @@ export default function NouveauClientBouton() {
                 onChange={(e) => setNom(e.target.value)}
                 className="rounded-lg border border-slate-300 px-4 py-2"
               />
+              <label htmlFor="client-email" className="sr-only">
+                Email
+              </label>
               <input
+                id="client-email"
                 type="email"
                 placeholder="Email"
                 required
@@ -85,7 +121,11 @@ export default function NouveauClientBouton() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="rounded-lg border border-slate-300 px-4 py-2"
               />
+              <label htmlFor="client-entreprise" className="sr-only">
+                Entreprise (optionnel)
+              </label>
               <input
+                id="client-entreprise"
                 type="text"
                 placeholder="Entreprise (optionnel)"
                 value={entreprise}
