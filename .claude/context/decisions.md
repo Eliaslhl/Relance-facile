@@ -22,9 +22,10 @@ chargé automatiquement à chaque session).
 - **Séquence de relance par défaut** : rappel courtois à J+3 après
   échéance, relance ferme à J+15, mise en demeure à J+30 — configurable
   par utilisateur dans `sequences_config`.
-- **Paiement de l'abonnement** : Stripe, à intégrer une fois les premiers
-  clients pilotes validés (pas de coût tant qu'il n'y a pas de
-  transaction).
+- **Paiement de l'abonnement** : Stripe Checkout + Billing Portal, intégré
+  le 30/07/2026 (décision initiale d'attendre les premiers clients pilotes
+  revue à la demande de l'utilisateur). Webhook `/api/stripe/webhook`
+  maintient `user_profiles.plan` à jour.
 - **Périmètre volontairement exclu du MVP** : facturation électronique
   conforme, lettre recommandée électronique intégrée, comptabilité
   complète, app mobile, multi-utilisateurs, intégrations comptables

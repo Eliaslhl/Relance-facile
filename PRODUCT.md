@@ -44,7 +44,7 @@ nettement inférieurs à un outil complet.
 - Séquence de relance par défaut (configurable par utilisateur) : rappel
   courtois à J+3 après échéance, relance ferme à J+15, mise en demeure à
   J+30.
-- Abonnement et compte gérés sur `/compte` (Stripe à brancher).
+- Abonnement et compte gérés sur `/compte` (Stripe Checkout + Billing Portal).
 
 ## Capabilities and Constraints
 
@@ -54,8 +54,8 @@ nettement inférieurs à un outil complet.
   volume reste sous ce seuil.
 - Hébergement Netlify (choix motivé par l'autorisation explicite d'usage
   commercial sur son free tier, contrairement à Vercel Hobby).
-- Paiement Stripe pas encore intégré (prévu une fois les premiers clients
-  pilotes validés).
+- Paiement Stripe intégré (Checkout + Billing Portal), essai gratuit 14
+  jours avant le premier prélèvement.
 - Prix de lancement : 15 €/mois, essai gratuit 14 jours.
 - Périmètre volontairement exclu du MVP, à ne pas réintroduire sans
   décision explicite : facturation électronique conforme, lettre
