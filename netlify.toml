@@ -1,5 +1,12 @@
 [build]
   command = "npm run build"
 
+  # Netlify définit NODE_ENV=production pendant le build, ce qui fait que
+  # `npm ci` ignore les devDependencies par défaut (typescript, tailwindcss,
+  # @netlify/plugin-nextjs...) — indispensables pour `next build`. Sans ce
+  # flag, le build échoue avec "exit code 2" (reproduit et confirmé en local).
+  [build.environment]
+    NPM_FLAGS = "--production=false"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
