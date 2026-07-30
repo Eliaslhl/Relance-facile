@@ -50,7 +50,11 @@ function LoginForm() {
         {isSignup ? "Créer un compte" : "Se connecter"}
       </h1>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <label htmlFor="email" className="sr-only">
+          Email
+        </label>
         <input
+          id="email"
           type="email"
           placeholder="Email"
           required
@@ -58,7 +62,11 @@ function LoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           className="rounded-lg border border-slate-300 px-4 py-2"
         />
+        <label htmlFor="password" className="sr-only">
+          Mot de passe
+        </label>
         <input
+          id="password"
           type="password"
           placeholder="Mot de passe"
           required
