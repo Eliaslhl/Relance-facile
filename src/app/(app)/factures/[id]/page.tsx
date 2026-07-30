@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Facture, Relance } from "@/types/database";
 import { STATUT_LABELS, STATUT_STYLES } from "../statut";
 import MarquerPayeeBouton from "./marquer-payee-bouton";
+import { DocumentTextIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -59,16 +60,21 @@ export default async function FactureDetailPage({
           >
             ← Retour aux factures
           </Link>
-          <h1 className="mt-2 text-2xl font-semibold">
-            Facture — {facture.clients?.nom ?? "—"}
-          </h1>
+          <div className="mt-2 flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 text-violet-700">
+              <DocumentTextIcon className="h-5 w-5" />
+            </div>
+            <h1 className="text-2xl font-semibold">
+              Facture — {facture.clients?.nom ?? "—"}
+            </h1>
+          </div>
         </div>
         {facture.statut !== "payee" && (
           <MarquerPayeeBouton factureId={facture.id} />
         )}
       </div>
 
-      <dl className="mb-10 grid grid-cols-2 gap-4 rounded-lg border border-slate-200 p-6 text-sm sm:grid-cols-4">
+      <dl className="mb-10 grid grid-cols-2 gap-4 rounded-lg border border-slate-200 p-6 text-sm shadow-md sm:grid-cols-4">
         <div>
           <dt className="text-slate-500">Client</dt>
           <dd className="mt-1 font-medium">{facture.clients?.nom ?? "—"}</dd>
