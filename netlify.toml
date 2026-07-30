@@ -1,5 +1,10 @@
 [build]
   command = "npm run build"
+  # Un répertoire de publication vide se résout par défaut au répertoire de
+  # base du site (le repo lui-même), ce que le plugin Next.js refuse
+  # ("publish directory cannot be the same as the base directory"). On force
+  # explicitement .next, le répertoire de sortie standard de `next build`.
+  publish = ".next"
 
   # Netlify définit NODE_ENV=production pendant le build, ce qui fait que
   # `npm ci` ignore les devDependencies par défaut (typescript, tailwindcss,
@@ -7,6 +12,7 @@
   # flag, le build échoue avec "exit code 2" (reproduit et confirmé en local).
   [build.environment]
     NPM_FLAGS = "--production=false"
+    NODE_VERSION = "22"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
