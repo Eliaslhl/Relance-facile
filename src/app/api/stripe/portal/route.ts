@@ -40,7 +40,12 @@ export async function POST() {
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("Échec création session Stripe Billing Portal:", err);
-    const message = err instanceof Error ? err.message : "Erreur inconnue";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      {
+        error:
+          "Une erreur est survenue lors de l'ouverture de l'espace de gestion de l'abonnement. Veuillez réessayer ou nous contacter.",
+      },
+      { status: 500 }
+    );
   }
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import type { UserProfile } from "@/types/database";
 import CompteActions from "./compte-actions";
+import SupprimerCompteBouton from "./supprimer-compte-bouton";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -44,6 +45,23 @@ export default async function ComptePage({
         </p>
         <CompteActions plan={plan} />
       </div>
+
+      <a
+        href="/api/compte/export"
+        download
+        className="mt-6 inline-block rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+      >
+        Télécharger mes données
+      </a>
+
+      <h2 className="mt-12 mb-2 text-lg font-semibold text-red-700">
+        Zone dangereuse
+      </h2>
+      <p className="text-sm text-slate-600">
+        La suppression de votre compte est définitive et effacera toutes vos
+        données (clients, factures, historique de relances).
+      </p>
+      <SupprimerCompteBouton />
     </main>
   );
 }
