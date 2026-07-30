@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { stripe } from "@/lib/stripe";
+import { checkRateLimit } from "@/lib/rate-limit";
 import type { UserProfile } from "@/types/database";
 
 /**
@@ -18,6 +19,13 @@ export async function POST() {
 
     if (userError || !user) {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
+    }
+
+    if (!checkRateLimit(user.id, 5, 60_000)) {
+      return NextResponse.json(
+        { error: "Trop de tentatives. Veuillez réessayer dans une minute." },
+        { status: 429 }
+      );
     }
 
     const { data: profil } = await supabase
@@ -52,7 +60,12 @@ export async function POST() {
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("Échec création session Stripe Checkout:", err);
-    const message = err instanceof Error ? err.message : "Erreur inconnue";
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json(
+      {
+        error:
+          "Une erreur est survenue lors de la création de la session de paiement. Veuillez réessayer ou nous contacter.",
+      },
+      { status: 500 }
+    );
   }
 }
