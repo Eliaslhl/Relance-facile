@@ -16,8 +16,8 @@
 ## SEO
 - [x] robots.txt et sitemap.xml générés (`src/app/robots.ts`, `src/app/sitemap.ts`)
 - [x] Metadata Open Graph/Twitter, noindex sur pages privées
-- [ ] Soumettre le site à Google Search Console une fois le domaine final choisi
-- [ ] Créer une vraie image de partage `og-image.png` (référencée par `siteConfig.ogImage` dans `src/config/site.ts`, mais le dossier `public/` n'existe pas encore dans le projet — le fichier image doit être créé avant mise en production, sinon l'URL Open Graph pointera vers une image inexistante)
+- [ ] Soumettre le site à Google Search Console
+- [x] Image de partage OpenGraph/Twitter générée dynamiquement (`src/app/opengraph-image.tsx`, `src/app/twitter-image.tsx`)
 
 ## Accessibilité
 - [x] Labels associés aux champs de formulaire (login, clients, factures)
@@ -26,12 +26,12 @@
 - [ ] Piège de focus (focus trap) complet dans le modal client : seul un focus initial + fermeture Échap ont été mis en place, la navigation au clavier ne boucle pas encore à l'intérieur du modal
 
 ## Emails
-- [ ] Vérifier un domaine réel dans Resend (le projet utilise Resend, pas Brevo — voir `src/lib/resend.ts` ; sans domaine vérifié, l'envoi est limité à l'adresse du compte propriétaire et ne peut pas atteindre de vrais clients)
+- [x] Domaine `relancly.fr` vérifié dans Resend (SPF/DKIM/MX ajoutés via la zone DNS Netlify) — expéditeur `relances@relancly.fr`, envoi de test confirmé reçu
 
 ## Déploiement
 - [x] Site déployé sur Netlify (voir `netlify.toml`)
 - [x] Secrets GitHub Actions configurés (`APP_URL`, `CRON_SECRET` — voir `.github/workflows/relances-quotidiennes.yml`)
-- [ ] Domaine personnalisé si souhaité
+- [x] Domaine personnalisé `relancly.fr` (DNS délégué à Netlify, HTTPS actif, `NEXT_PUBLIC_APP_URL` et webhook Stripe mis à jour en conséquence)
 
 ## Tests
 - [x] Suite de tests unitaires Vitest (séquences de relance, robots.ts, sitemap.ts)
