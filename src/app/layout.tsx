@@ -3,7 +3,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import Footer from "@/components/layout/footer";
 
-const title = "RelanceFacile — Ne perdez plus vos impayés de vue";
+const title = "Relancly — Ne perdez plus vos impayés de vue";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

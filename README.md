@@ -1,7 +1,7 @@
-# RelanceFacile
+# Relancly
 
 Relance automatique des factures impayées pour indépendants et TPE.
-« Ne perdez plus d'argent à cause des impayés : RelanceFacile relance vos
+« Ne perdez plus d'argent à cause des impayés : Relancly relance vos
 clients à votre place, automatiquement et professionnellement, jusqu'au
 paiement. »
 
@@ -56,7 +56,7 @@ Le déclenchement quotidien est géré gratuitement par
 Il faut renseigner deux secrets dans **Settings > Secrets and variables >
 Actions** du repo GitHub :
 
-- `APP_URL` : l'URL de production du site (ex. `https://relancefacile.netlify.app`)
+- `APP_URL` : l'URL de production du site (ex. `https://relancly.fr`)
 - `CRON_SECRET` : la même valeur que dans les variables d'environnement du site
 
 ## Abonnement Stripe

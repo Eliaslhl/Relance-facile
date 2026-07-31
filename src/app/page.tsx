@@ -21,7 +21,7 @@ export default function LandingPage() {
           à cause des impayés
         </h1>
         <p className="text-lg text-slate-600">
-          RelanceFacile relance vos clients à votre place, automatiquement et
+          Relancly relance vos clients à votre place, automatiquement et
           professionnellement, jusqu&apos;au paiement.
         </p>
         <div className="flex flex-wrap justify-center gap-4">

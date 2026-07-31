@@ -28,7 +28,7 @@ export async function envoyerEmail({
   const resend = new Resend(apiKey);
 
   const { error } = await resend.emails.send({
-    from: `${process.env.RESEND_SENDER_NAME ?? "RelanceFacile"} <${process.env.RESEND_SENDER_EMAIL}>`,
+    from: `${process.env.RESEND_SENDER_NAME ?? "Relancly"} <${process.env.RESEND_SENDER_EMAIL}>`,
     to: [destinataireEmail],
     subject: sujet,
     html: contenuHtml,

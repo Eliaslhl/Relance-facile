@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
       montant: facture.montant,
       numeroFacture: facture.id.slice(0, 8),
       dateEcheance: facture.date_echeance,
-      nomEntreprise: profil?.nom_entreprise || "RelanceFacile",
+      nomEntreprise: profil?.nom_entreprise || "Relancly",
     });
 
     try {

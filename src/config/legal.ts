@@ -1,5 +1,5 @@
 /**
- * Configuration des informations légales de RelanceFacile.
+ * Configuration des informations légales de Relancly.
  *
  * IMPORTANT : toutes les valeurs marquées "[À COMPLÉTER]" sont des
  * placeholders et DOIVENT être remplacées par les informations réelles
