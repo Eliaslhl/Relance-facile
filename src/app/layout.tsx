@@ -14,7 +14,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    images: [siteConfig.ogImage],
     locale: siteConfig.locale,
     type: "website",
   },
@@ -22,7 +21,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
 };
 
