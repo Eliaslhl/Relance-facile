@@ -1,4 +1,4 @@
-# Checklist avant mise en production — RelanceFacile
+# Checklist avant mise en production — Relancly
 
 ## Juridique
 - [ ] Compléter toutes les valeurs `[À COMPLÉTER]` dans `src/config/legal.ts`
