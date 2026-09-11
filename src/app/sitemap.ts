@@ -3,7 +3,6 @@ import { siteConfig } from "@/config/site";
 
 const publicRoutes = [
   "/",
-  "/login",
   "/mentions-legales",
   "/confidentialite",
   "/cgu",
