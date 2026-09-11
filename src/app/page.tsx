@@ -27,7 +27,7 @@ export default function LandingPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/login"
-            className="rounded-lg bg-emerald-600 px-6 py-3 font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-700 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            className="rounded-lg bg-emerald-700 px-6 py-3 font-medium text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-emerald-800 hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             Se connecter
           </Link>
